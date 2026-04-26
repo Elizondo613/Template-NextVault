@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexVault — Crypto & Fintech Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="bg-noise"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-hex">
+        <svg viewBox="0 0 32 36" fill="none">
+          <polygon points="16,1 31,9 31,27 16,35 1,27 1,9" fill="rgba(16,185,129,0.12)" stroke="var(--green)" stroke-width="1.5"/>
+          <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="var(--green)" font-family="Space Mono" font-size="10" font-weight="700">N</text>
+        </svg>
+      </div>
+      <span>Nex<strong>Vault</strong></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#converter">Converter</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#apps">Get App</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-ghost-sm">Sign In</a>
+      <a href="#apps" class="btn btn-primary">Create Wallet</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#features">Features</a>
+    <a href="#converter">Converter</a>
+    <a href="#security">Security</a>
+    <a href="#apps">Get App</a>
+    <a href="#apps" class="btn btn-primary">Create Wallet</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <div class="hero-chip" data-aos="fade-down">
+        <span class="chip-dot"></span>
+        <span>New — Earn up to 12% APY on staked assets</span>
+        <span class="chip-arrow">→</span>
+      </div>
+      <h1 data-aos="fade-up" data-aos-delay="80">
+        Your crypto.<br/>
+        <span class="text-gradient">Your rules.</span><br/>
+        Your future.
+      </h1>
+      <p class="hero-sub" data-aos="fade-up" data-aos-delay="160">
+        NexVault is the self-custody crypto wallet with institutional-grade security, real-time portfolio analytics, and built-in DeFi access — all in one app.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="240">
+        <a href="#apps" class="btn btn-primary btn-lg">Open Free Account</a>
+        <a href="#features" class="btn btn-ghost-lg">Explore Features</a>
+      </div>
+      <div class="hero-trust" data-aos="fade-up" data-aos-delay="300">
+        <span class="trust-item"><span class="trust-icon">🔒</span> Self-custody</span>
+        <span class="trust-sep">·</span>
+        <span class="trust-item"><span class="trust-icon">⚡</span> 0% fees on transfers</span>
+        <span class="trust-sep">·</span>
+        <span class="trust-item"><span class="trust-icon">🌍</span> 180+ countries</span>
+      </div>
+    </div>
+
+    <!-- Wallet UI card -->
+    <div class="hero-right" data-aos="fade-left" data-aos-delay="160">
+      <div class="wallet-card">
+        <div class="wc-header">
+          <div class="wc-user">
+            <div class="wc-avatar">AK</div>
+            <div>
+              <span class="wc-name">Alex Kim</span>
+              <span class="wc-address">0x4f2...b8c9</span>
+            </div>
+          </div>
+          <div class="wc-net-badge">Mainnet</div>
+        </div>
+        <div class="wc-balance">
+          <span class="wc-bal-label">Total Balance</span>
+          <div class="wc-bal-val">$84,291.<span class="cents">47</span></div>
+          <div class="wc-bal-change up">↑ $3,142.80 (3.87%) today</div>
+        </div>
+        <div class="wc-chart-wrap">
+          <canvas id="portfolioChart" height="100"></canvas>
+        </div>
+        <div class="wc-assets">
+          <div class="wc-asset">
+            <div class="asset-icon btc">₿</div>
+            <div class="asset-info">
+              <strong>Bitcoin</strong><span>1.24 BTC</span>
+            </div>
+            <div class="asset-val">
+              <strong>$52,840</strong>
+              <span class="up">+2.4%</span>
+            </div>
+          </div>
+          <div class="wc-asset">
+            <div class="asset-icon eth">Ξ</div>
+            <div class="asset-info">
+              <strong>Ethereum</strong><span>8.5 ETH</span>
+            </div>
+            <div class="asset-val">
+              <strong>$21,420</strong>
+              <span class="up">+4.1%</span>
+            </div>
+          </div>
+          <div class="wc-asset">
+            <div class="asset-icon sol">◎</div>
+            <div class="asset-info">
+              <strong>Solana</strong><span>102 SOL</span>
+            </div>
+            <div class="asset-val">
+              <strong>$10,031</strong>
+              <span class="down">-0.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="wc-actions">
+          <button class="wc-btn">↑ Send</button>
+          <button class="wc-btn">↓ Receive</button>
+          <button class="wc-btn primary">⇄ Swap</button>
+        </div>
+        <!-- Floating badge -->
+        <div class="wc-float-badge">
+          <span class="wc-float-icon">🔐</span>
+          <div>
+            <strong>Secured by you</strong>
+            <span>Self-custody wallet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="hero-stats container" data-aos="fade-up" data-aos-delay="280">
+    <div class="hstat"><span class="hstat-val" data-count="4200000000">0</span><p>Assets Under Management</p></div>
+    <div class="hstat-div"></div>
+    <div class="hstat"><span class="hstat-val" data-count="2800000" data-suffix="+">0</span><p>Active Wallets</p></div>
+    <div class="hstat-div"></div>
+    <div class="hstat"><span class="hstat-val" data-count="150" data-suffix="+">0</span><p>Supported Assets</p></div>
+    <div class="hstat-div"></div>
+    <div class="hstat"><span class="hstat-val" data-count="99.98">0</span><span class="hstat-pct">%</span><p>Uptime Last 12mo</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / CHART SECTION -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">LIVE ANALYTICS</span>
+      <h2>Watch your wealth<br/><span class="text-gradient">grow in real time</span></h2>
+      <p>Interactive charts, P&L tracking, and allocation breakdowns — all updated live.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="port-chart-card" data-aos="fade-right">
+        <div class="pcc-header">
+          <span class="pcc-title">Portfolio Performance</span>
+          <div class="pcc-tabs">
+            <button class="pcc-tab active" onclick="switchChart('1W',this)">1W</button>
+            <button class="pcc-tab" onclick="switchChart('1M',this)">1M</button>
+            <button class="pcc-tab" onclick="switchChart('3M',this)">3M</button>
+            <button class="pcc-tab" onclick="switchChart('1Y',this)">1Y</button>
+          </div>
+        </div>
+        <canvas id="perfChart" height="200"></canvas>
+      </div>
+      <div class="port-stats-col" data-aos="fade-left">
+        <div class="pstat-card">
+          <span class="pstat-label">24h Gain</span>
+          <span class="pstat-val up">+$3,142</span>
+          <span class="pstat-pct up">+3.87%</span>
+        </div>
+        <div class="pstat-card">
+          <span class="pstat-label">All-time P&L</span>
+          <span class="pstat-val up">+$31,800</span>
+          <span class="pstat-pct up">+60.7%</span>
+        </div>
+        <div class="pstat-card">
+          <span class="pstat-label">Best Asset</span>
+          <span class="pstat-val">Ethereum</span>
+          <span class="pstat-pct up">+4.1% today</span>
+        </div>
+        <div class="pstat-card">
+          <span class="pstat-label">Staking Rewards</span>
+          <span class="pstat-val up">+$420</span>
+          <span class="pstat-pct">this month</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">FEATURES</span>
+      <h2>Built for serious <span class="text-gradient">crypto users</span></h2>
+      <p>Everything you need to hold, trade, earn and manage your assets — in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="feat-icon-wrap"><span>🔐</span></div>
+        <h3>Self-Custody Security</h3>
+        <p>Your keys, your coins. NexVault never holds your private keys. Multi-signature and hardware wallet support built in.</p>
+      </div>
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="60">
+        <div class="feat-icon-wrap"><span>⚡</span></div>
+        <h3>Instant Swaps</h3>
+        <p>Swap between 150+ assets at the best rates across 12 DEX aggregators. No slippage surprises.</p>
+      </div>
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="feat-icon-wrap"><span>📈</span></div>
+        <h3>DeFi Yield Farming</h3>
+        <p>Access top DeFi protocols directly from your wallet. Earn up to 12% APY without leaving NexVault.</p>
+      </div>
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="180">
+        <div class="feat-icon-wrap"><span>🌐</span></div>
+        <h3>Multi-Chain Support</h3>
+        <p>Manage assets across Ethereum, Solana, BSC, Polygon, Avalanche and 20+ more chains in one wallet.</p>
+      </div>
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="feat-icon-wrap"><span>📊</span></div>
+        <h3>Tax & Reporting</h3>
+        <p>Automatic transaction history, capital gains tracking and one-click CSV export for tax season.</p>
+      </div>
+      <div class="feat-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feat-icon-wrap"><span>🔔</span></div>
+        <h3>Smart Alerts</h3>
+        <p>Get notified for price targets, large movements, gas spikes, and unusual wallet activity instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERTER -->
+<section class="converter-section" id="converter">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">TOOLS</span>
+      <h2>Live currency <span class="text-gradient">converter</span></h2>
+      <p>Instant crypto-to-fiat conversion with real-time rates.</p>
+    </div>
+    <div class="converter-card" data-aos="zoom-in">
+      <div class="conv-row">
+        <div class="conv-group">
+          <label>You send</label>
+          <div class="conv-input-wrap">
+            <input type="number" id="fromAmount" value="1" oninput="convert()"/>
+            <select id="fromCurrency" onchange="convert()">
+              <option value="btc">BTC</option>
+              <option value="eth">ETH</option>
+              <option value="sol">SOL</option>
+              <option value="usdt">USDT</option>
+              <option value="bnb">BNB</option>
+            </select>
+          </div>
+        </div>
+        <button class="conv-swap-btn" onclick="swapCurrencies()">⇄</button>
+        <div class="conv-group">
+          <label>You receive</label>
+          <div class="conv-input-wrap">
+            <input type="number" id="toAmount" readonly/>
+            <select id="toCurrency" onchange="convert()">
+              <option value="usd">USD</option>
+              <option value="eur">EUR</option>
+              <option value="gbp">GBP</option>
+              <option value="btc">BTC</option>
+              <option value="eth">ETH</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="conv-rate" id="convRate">1 BTC ≈ $42,800 USD</div>
+      <div class="conv-disclaimer">Rates are simulated for demonstration. Live rates via API in production.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="security" id="security">
+  <div class="container security-grid">
+    <div class="sec-left" data-aos="fade-right">
+      <span class="eyebrow">SECURITY</span>
+      <h2>Your assets are safe.<br/><span class="text-gradient">Here's why.</span></h2>
+      <p>We built NexVault with a security-first architecture. No shortcuts, no compromises.</p>
+      <div class="sec-list">
+        <div class="sec-item">
+          <div class="sec-check">✓</div>
+          <div>
+            <strong>AES-256 Encrypted Storage</strong>
+            <p>All wallet data is encrypted locally. Your keys never touch our servers.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-check">✓</div>
+          <div>
+            <strong>Multi-Signature Transactions</strong>
+            <p>Require multiple approvals for large transfers. Ideal for teams and treasuries.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-check">✓</div>
+          <div>
+            <strong>Hardware Wallet Integration</strong>
+            <p>Compatible with Ledger and Trezor for maximum cold storage security.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-check">✓</div>
+          <div>
+            <strong>Biometric Authentication</strong>
+            <p>Face ID and fingerprint unlock. Optional PIN for desktop.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sec-badges">
+        <div class="sec-badge">SOC2</div>
+        <div class="sec-badge">ISO 27001</div>
+        <div class="sec-badge">PCI-DSS</div>
+        <div class="sec-badge">GDPR</div>
+      </div>
+    </div>
+    <div class="sec-right" data-aos="fade-left">
+      <div class="sec-visual">
+        <div class="sec-rings">
+          <div class="sec-ring r1"></div>
+          <div class="sec-ring r2"></div>
+          <div class="sec-ring r3"></div>
+        </div>
+        <div class="sec-core">
+          <div class="sec-core-icon">🔐</div>
+          <span>256-bit<br/>Protected</span>
+        </div>
+        <div class="sec-orbit-item oi-1">🛡</div>
+        <div class="sec-orbit-item oi-2">🔑</div>
+        <div class="sec-orbit-item oi-3">👁</div>
+        <div class="sec-orbit-item oi-4">⚡</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="apps" id="apps">
+  <div class="container">
+    <div class="apps-card" data-aos="zoom-in">
+      <div class="apps-bg-glow"></div>
+      <div class="apps-content">
+        <span class="eyebrow">GET THE APP</span>
+        <h2>Your wallet,<br/><span class="text-gradient">everywhere you go</span></h2>
+        <p>Available on iOS, Android and as a browser extension. One account, all devices.</p>
+        <div class="download-btns">
+          <a href="#" class="store-btn">
+            <div class="store-icon">🍎</div>
+            <div class="store-text">
+              <span>Download on the</span>
+              <strong>App Store</strong>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <div class="store-icon">▶</div>
+            <div class="store-text">
+              <span>Get it on</span>
+              <strong>Google Play</strong>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <div class="store-icon">🌐</div>
+            <div class="store-text">
+              <span>Install</span>
+              <strong>Browser Extension</strong>
+            </div>
+          </a>
+        </div>
+        <div class="apps-ratings">
+          <span>⭐⭐⭐⭐⭐ 4.9/5 on App Store</span>
+          <span>·</span>
+          <span>⭐⭐⭐⭐⭐ 4.8/5 on Google Play</span>
+          <span>·</span>
+          <span>2.8M+ downloads</span>
+        </div>
+      </div>
+      <div class="apps-phones">
+        <div class="phone phone-back">
+          <div class="phone-screen">
+            <div class="ps-header">Portfolio</div>
+            <div class="ps-val">$84,291</div>
+            <div class="ps-chart-fake"></div>
+          </div>
+        </div>
+        <div class="phone phone-front">
+          <div class="phone-screen">
+            <div class="ps-header">Send BTC</div>
+            <div class="ps-input-fake">1.24 BTC</div>
+            <div class="ps-btn-fake">Confirm →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo"><div class="logo-hex" style="width:32px;height:36px"><svg viewBox="0 0 32 36" fill="none"><polygon points="16,1 31,9 31,27 16,35 1,27 1,9" fill="rgba(16,185,129,0.12)" stroke="var(--green)" stroke-width="1.5"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="var(--green)" font-family="Space Mono" font-size="10" font-weight="700">N</text></svg></div><span>Nex<strong>Vault</strong></span></a>
+      <p>The self-custody crypto wallet for the next generation of digital finance.</p>
+      <div class="footer-socials"><a href="#">𝕏</a><a href="#">TG</a><a href="#">DC</a><a href="#">GH</a></div>
+    </div>
+    <div class="footer-links">
+      <div class="fc"><h4>Product</h4><a href="#">Features</a><a href="#">Security</a><a href="#">DeFi</a><a href="#">Staking</a><a href="#">Pricing</a></div>
+      <div class="fc"><h4>Developers</h4><a href="#">API Docs</a><a href="#">SDK</a><a href="#">Webhooks</a><a href="#">Status</a></div>
+      <div class="fc"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Press</a></div>
+      <div class="fc"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a><a href="#">Compliance</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NexVault Technologies Inc. All rights reserved.</span>
+    <span class="footer-disclaimer">Crypto is volatile. Not financial advice.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

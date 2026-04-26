@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexVault — Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070c14; --bg2:#0d1520; --bg3:#121d2b; --bg4:#192538; --green:#10b981; --green2:#34d399; --green-dim:rgba(16,185,129,0.1); --green-border:rgba(16,185,129,0.22); --text:#e2e8f0; --text-2:#94a3b8; --text-muted:#475569; --white:#f8fafc; --border:rgba(255,255,255,0.06); }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.7;display:flex;}
+    .sidebar{width:260px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);padding:32px 0;position:fixed;top:0;left:0;overflow-y:auto;}
+    .sidebar-logo{padding:0 24px 28px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+    .sidebar-brand{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);}
+    .sidebar-brand strong{color:var(--green);}
+    .sidebar-ver{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;color:var(--text-muted);display:block;margin-top:4px;}
+    .nav-group{padding:0 24px;}
+    .nav-group-title{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);margin:20px 0 8px;}
+    .nav-group a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;color:var(--text-2);font-size:0.875rem;text-decoration:none;transition:all 0.2s;}
+    .nav-group a .dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+    .nav-group a:hover{background:var(--green-dim);color:var(--green);}
+    .main{margin-left:260px;flex:1;padding:52px 60px 80px;max-width:900px;}
+    .page-header{border-bottom:1px solid var(--border);padding-bottom:32px;margin-bottom:48px;}
+    .page-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:2px;color:var(--green);border:1px solid var(--green-border);padding:4px 12px;border-radius:4px;background:var(--green-dim);margin-bottom:16px;}
+    .tag-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+    .page-header h1{font-size:2.4rem;font-weight:700;letter-spacing:-1px;color:var(--white);margin-bottom:12px;}
+    .page-header p{color:var(--text-2);font-size:1rem;}
+    .doc-section{margin-bottom:60px;scroll-margin-top:32px;}
+    .doc-section h2{font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+    .doc-section h2 .num{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:1.5px;color:var(--green);border:1px solid var(--green-border);padding:2px 8px;border-radius:3px;}
+    .doc-section h3{font-size:1rem;font-weight:600;color:var(--white);margin:24px 0 10px;}
+    .doc-section p{color:var(--text-2);margin-bottom:12px;}
+    .doc-section ul,.doc-section ol{padding-left:20px;color:var(--text-2);margin-bottom:12px;}
+    .doc-section li{margin-bottom:6px;}
+    pre{background:#040810;border:1px solid var(--green-border);border-radius:8px;padding:20px 24px;overflow-x:auto;margin:16px 0;font-family:'Space Mono',monospace;font-size:0.8rem;line-height:1.8;color:var(--text);}
+    code{font-family:'Space Mono',monospace;font-size:0.8rem;background:var(--green-dim);color:var(--green);padding:2px 7px;border-radius:4px;}
+    pre code{background:none;padding:0;color:var(--text);}
+    .kw{color:#67e8f9;} .st{color:var(--green2);} .cm{color:#334155;} .pr{color:#f59e0b;}
+    .file-tree{background:#040810;border:1px solid var(--green-border);border-radius:8px;padding:20px 24px;font-family:'Space Mono',monospace;font-size:0.8rem;line-height:2.1;margin:16px 0;}
+    .ft-folder{color:#67e8f9;} .ft-file{color:var(--text);} .ft-desc{color:var(--text-muted);margin-left:10px;}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.875rem;}
+    th{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);}
+    td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:top;color:var(--text-2);}
+    td:first-child{font-family:'Space Mono',monospace;color:var(--green);font-size:0.78rem;}
+    tr:hover td{background:var(--green-dim);}
+    .callout{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:8px;margin:16px 0;font-size:0.9rem;}
+    .callout-icon{font-size:1rem;flex-shrink:0;margin-top:1px;}
+    .callout.info{background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.2);color:#7dd3fc;}
+    .callout.tip{background:var(--green-dim);border:1px solid var(--green-border);color:var(--green2);}
+    .callout.warning{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);color:#fcd34d;}
+    .credits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px;}
+    .credit-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;}
+    .credit-card strong{display:block;color:var(--white);margin-bottom:4px;}
+    .credit-card span{color:var(--text-muted);font-size:0.82rem;}
+    .credit-card a{color:var(--green);text-decoration:none;}
+    .credit-card a:hover{text-decoration:underline;}
+    .support-box{background:var(--bg3);border:1px solid var(--green-border);border-radius:14px;padding:36px;text-align:center;margin-top:16px;box-shadow:0 0 40px rgba(16,185,129,0.07);}
+    .support-box h3{font-size:1.4rem;color:var(--white);margin-bottom:10px;}
+    .support-box p{color:var(--text-2);margin-bottom:24px;}
+    .support-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#000;font-weight:700;padding:12px 28px;border-radius:8px;text-decoration:none;}
+    @media(max-width:768px){.sidebar{display:none;}.main{margin-left:0;padding:32px 24px 60px;}.credits-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-brand">Nex<strong>Vault</strong></div>
+    <span class="sidebar-ver">v1.0.0 — DOCUMENTATION</span>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Getting Started</div>
+    <a href="#intro"><span class="dot"></span> Introduction</a>
+    <a href="#requirements"><span class="dot"></span> Requirements</a>
+    <a href="#structure"><span class="dot"></span> File Structure</a>
+    <a href="#quickstart"><span class="dot"></span> Quick Start</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Customization</div>
+    <a href="#colors"><span class="dot"></span> Colors & Theme</a>
+    <a href="#typography"><span class="dot"></span> Typography</a>
+    <a href="#charts"><span class="dot"></span> Charts (Chart.js)</a>
+    <a href="#converter"><span class="dot"></span> Currency Converter</a>
+    <a href="#counters"><span class="dot"></span> Counters</a>
+    <a href="#walletcard"><span class="dot"></span> Wallet Card</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Reference</div>
+    <a href="#credits"><span class="dot"></span> Credits</a>
+    <a href="#changelog"><span class="dot"></span> Changelog</a>
+    <a href="#support"><span class="dot"></span> Support</a>
+  </div>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <div class="page-tag"><span class="tag-dot"></span> CRYPTO FINTECH DOCUMENTATION</div>
+    <h1>NexVault Documentation</h1>
+    <p>Complete setup and customization guide for the NexVault Crypto & Fintech HTML template.</p>
+  </div>
+
+  <section class="doc-section" id="intro">
+    <h2><span class="num">01</span> Introduction</h2>
+    <p>NexVault is a premium dark-mode HTML template for crypto wallets, DeFi platforms, and fintech products. It features a Space Grotesk/Space Mono type system, an emerald green accent palette, interactive Chart.js performance charts, a live currency converter, and a detailed wallet UI card — all with no build tools required.</p>
+    <h3>Sections Included</h3>
+    <ul>
+      <li><strong>Navbar</strong> — Sticky, glassmorphism scroll, hamburger mobile nav</li>
+      <li><strong>Hero</strong> — Chip announcement, headline, CTA, wallet UI card with mini chart, hero stats bar</li>
+      <li><strong>Portfolio</strong> — Interactive performance line chart (4 time periods) + stats column</li>
+      <li><strong>Features</strong> — 6-card grid (self-custody, swaps, DeFi, multi-chain, tax, alerts)</li>
+      <li><strong>Converter</strong> — Frontend currency converter (BTC/ETH/SOL/USDT/BNB to USD/EUR/GBP/etc.)</li>
+      <li><strong>Security</strong> — 4-point checklist, compliance badges, animated ring visual</li>
+      <li><strong>App Download</strong> — App Store, Google Play, Browser Extension buttons + phone mockups</li>
+      <li><strong>Footer</strong> — Brand + 4 link columns</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="requirements">
+    <h2><span class="num">02</span> Requirements</h2>
+    <ul>
+      <li>Any modern browser (Chrome, Firefox, Safari, Edge)</li>
+      <li>A text editor for customization</li>
+      <li>Any static web host for deployment</li>
+    </ul>
+    <h3>External CDN Dependencies</h3>
+    <table>
+      <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+      <tr><td>AOS</td><td>2.3.1</td><td>Animate on Scroll — section entrance animations</td></tr>
+      <tr><td>Chart.js</td><td>4.4.0</td><td>Portfolio and mini wallet chart rendering</td></tr>
+      <tr><td>Space Grotesk</td><td>Google Fonts</td><td>Display and body font</td></tr>
+      <tr><td>Space Mono</td><td>Google Fonts</td><td>Monospace labels, values, tags</td></tr>
+    </table>
+    <div class="callout warning"><span class="callout-icon">⚠</span><span>Chart.js is loaded from jsDelivr CDN. An internet connection is required. For offline use, download Chart.js and reference it locally.</span></div>
+  </section>
+
+  <section class="doc-section" id="structure">
+    <h2><span class="num">03</span> File Structure</h2>
+    <div class="file-tree">
+      <div><span class="ft-folder">NexVault-Crypto-Template/</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-folder">docs/</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="ft-file">index.html</span><span class="ft-desc">← Main template</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span class="ft-file">style.css</span><span class="ft-desc">← All styles + CSS variables</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="ft-file">script.js</span><span class="ft-desc">← Charts, converter, counters</span></div>
+      <div>&nbsp;&nbsp;├── <span class="ft-folder">documentation/</span></div>
+      <div>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span class="ft-file">documentation.html</span><span class="ft-desc">← This file</span></div>
+      <div>&nbsp;&nbsp;└── <span class="ft-file">README.txt</span><span class="ft-desc">← Quick start</span></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="quickstart">
+    <h2><span class="num">04</span> Quick Start</h2>
+    <p>Open <code>docs/index.html</code> in any browser — all charts, animations, and the converter work immediately.</p>
+    <div class="callout info"><span class="callout-icon">ℹ</span><span>Keep <code>index.html</code>, <code>style.css</code>, and <code>script.js</code> in the same folder. They reference each other with relative paths.</span></div>
+  </section>
+
+  <section class="doc-section" id="colors">
+    <h2><span class="num">05</span> Colors & Theme</h2>
+    <pre><span class="kw">:root</span> {
+  <span class="pr">--green</span>: <span class="st">#10b981</span>;    <span class="cm">/* Primary accent */</span>
+  <span class="pr">--green2</span>: <span class="st">#34d399</span>;   <span class="cm">/* Lighter variant */</span>
+  <span class="pr">--green-dim</span>: <span class="st">rgba(16,185,129,0.1)</span>;
+  <span class="pr">--green-border</span>: <span class="st">rgba(16,185,129,0.22)</span>;
+  <span class="pr">--blue</span>: <span class="st">#3b82f6</span>;     <span class="cm">/* Gradient end, secondary */</span>
+}</pre>
+    <h3>Example: Gold/Amber fintech theme</h3>
+    <pre><span class="kw">:root</span> {
+  <span class="pr">--green</span>: <span class="st">#f59e0b</span>;
+  <span class="pr">--green2</span>: <span class="st">#fbbf24</span>;
+  <span class="pr">--green-dim</span>: <span class="st">rgba(245,158,11,0.1)</span>;
+  <span class="pr">--green-border</span>: <span class="st">rgba(245,158,11,0.22)</span>;
+  <span class="pr">--blue</span>: <span class="st">#ef4444</span>;
+}</pre>
+    <div class="callout tip"><span class="callout-icon">✓</span><span>Also update the Chart.js <code>borderColor</code> in <code>script.js</code> to match your new accent color for consistent charts.</span></div>
+  </section>
+
+  <section class="doc-section" id="typography">
+    <h2><span class="num">06</span> Typography</h2>
+    <table>
+      <tr><th>Variable</th><th>Font</th><th>Used for</th></tr>
+      <tr><td>--font-display</td><td>Space Grotesk</td><td>All headings, body text, nav, buttons</td></tr>
+      <tr><td>--font-mono</td><td>Space Mono</td><td>Prices, wallet addresses, tags, labels, code</td></tr>
+    </table>
+  </section>
+
+  <section class="doc-section" id="charts">
+    <h2><span class="num">07</span> Charts (Chart.js)</h2>
+    <p>There are two charts: the mini wallet card chart and the main portfolio performance chart.</p>
+    <h3>Portfolio chart — update data</h3>
+    <p>Find the <code>chartData</code> object in <code>script.js</code> and replace the arrays with your own values:</p>
+    <pre><span class="kw">const</span> chartData = {
+  <span class="st">'1W'</span>: [78000, 79200, 77800, 80100, 82000, 81500, 84291],
+  <span class="st">'1M'</span>: [65000, 68000, ...],
+  <span class="st">'3M'</span>: [52000, ...],
+  <span class="st">'1Y'</span>: [35000, ...]
+};</pre>
+    <h3>Change chart accent color</h3>
+    <pre><span class="cm">// In buildChart() function, change:</span>
+borderColor: <span class="st">'#10b981'</span>,  <span class="cm">// line color</span>
+<span class="cm">// And inside the gradient stops:</span>
+g.addColorStop(0, <span class="st">'rgba(16,185,129,0.18)'</span>);  <span class="cm">// fill top</span></pre>
+  </section>
+
+  <section class="doc-section" id="converter">
+    <h2><span class="num">08</span> Currency Converter</h2>
+    <p>The converter uses a static rates table in <code>script.js</code>. Update it with live rates from your API in production:</p>
+    <pre><span class="kw">const</span> rates = {
+  btc: { usd: <span class="st">42800</span>, eur: <span class="st">39600</span>, gbp: <span class="st">33900</span>, eth: <span class="st">20.4</span>, btc: <span class="st">1</span> },
+  eth: { usd: <span class="st">2100</span>, ... },
+  <span class="cm">// Add more assets here</span>
+};</pre>
+    <h3>Connect to a live API (production)</h3>
+    <pre><span class="cm">// Replace the static rates object with a fetch call:</span>
+<span class="kw">async function</span> fetchRates() {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="st">'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,eur,gbp'</span>);
+  <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+  <span class="cm">// Map response to your rates object structure</span>
+}</pre>
+    <div class="callout info"><span class="callout-icon">ℹ</span><span>The template disclaimer already states rates are simulated. For a live product, replace static rates with your preferred price API (CoinGecko, CoinMarketCap, etc.).</span></div>
+  </section>
+
+  <section class="doc-section" id="counters">
+    <h2><span class="num">09</span> Hero Stat Counters</h2>
+    <p>Counters animate when the stats bar scrolls into view. Update values via <code>data-count</code>:</p>
+    <pre>&lt;<span class="kw">span</span> class=<span class="st">"hstat-val"</span> data-count=<span class="st">"4200000000"</span>&gt;0&lt;/<span class="kw">span</span>&gt; <span class="cm">&lt;!-- → $4.2B --&gt;</span>
+&lt;<span class="kw">span</span> class=<span class="st">"hstat-val"</span> data-count=<span class="st">"2800000"</span> data-suffix=<span class="st">"+"</span>&gt;0&lt;/<span class="kw">span</span>&gt; <span class="cm">&lt;!-- → 2.8M+ --&gt;</span>
+&lt;<span class="kw">span</span> class=<span class="st">"hstat-val"</span> data-count=<span class="st">"99.98"</span>&gt;0&lt;/<span class="kw">span</span>&gt; <span class="cm">&lt;!-- → 99.98 --&gt;</span></pre>
+    <p>Values ≥ 1B auto-format to "$X.XB". Values ≥ 1M format to "X.XM". Decimals preserve two places.</p>
+  </section>
+
+  <section class="doc-section" id="walletcard">
+    <h2><span class="num">10</span> Wallet Card</h2>
+    <p>The hero wallet card is pure HTML/CSS — no image assets needed. Key elements to customize:</p>
+    <ul>
+      <li><strong>User initials</strong> — Change <code>AK</code> in <code>.wc-avatar</code></li>
+      <li><strong>Wallet address</strong> — Replace <code>0x4f2...b8c9</code> in <code>.wc-address</code></li>
+      <li><strong>Balance</strong> — Edit <code>.wc-bal-val</code> content</li>
+      <li><strong>Asset rows</strong> — Duplicate or remove <code>.wc-asset</code> blocks</li>
+      <li><strong>Mini chart data</strong> — Update the <code>data</code> array in the <code>portfolioChart</code> Chart.js instance in <code>script.js</code></li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="credits">
+    <h2><span class="num">11</span> Credits</h2>
+    <div class="credits-grid">
+      <div class="credit-card"><strong>AOS — Animate on Scroll</strong><span>License: MIT · <a href="https://michalsnik.github.io/aos/" target="_blank">michalsnik.github.io/aos</a></span></div>
+      <div class="credit-card"><strong>Chart.js</strong><span>License: MIT · <a href="https://www.chartjs.org/" target="_blank">chartjs.org</a></span></div>
+      <div class="credit-card"><strong>Space Grotesk (Google Fonts)</strong><span>License: SIL Open Font · <a href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank">fonts.google.com</a></span></div>
+      <div class="credit-card"><strong>Space Mono (Google Fonts)</strong><span>License: SIL Open Font · <a href="https://fonts.google.com/specimen/Space+Mono" target="_blank">fonts.google.com</a></span></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="changelog">
+    <h2><span class="num">12</span> Changelog</h2>
+    <h3>v1.0.0 — Initial Release</h3>
+    <ul>
+      <li>Full responsive layout with hamburger navigation</li>
+      <li>Dark mode with CSS variable color system</li>
+      <li>Wallet UI card with mini Chart.js line chart</li>
+      <li>Interactive portfolio chart with 4 time-period tabs</li>
+      <li>Frontend currency converter (5 crypto, 5 fiat pairs)</li>
+      <li>Animated security ring visual (pure CSS)</li>
+      <li>Phone mockup UI in app download section</li>
+      <li>Hero stat counters with smart number formatting</li>
+      <li>AOS scroll animations throughout</li>
+    </ul>
+  </section>
+
+  <section class="doc-section" id="support">
+    <h2><span class="num">13</span> Support</h2>
+    <div class="support-box">
+      <h3>Need help?</h3>
+      <p>Submit a support request via your Codester purchase page. We respond within 24–48 hours on business days.</p>
+      <a href="https://www.codester.com" class="support-btn">Open Support Request</a>
+    </div>
+    <div class="callout warning" style="margin-top:24px"><span class="callout-icon">⚠</span><span><strong>Support covers:</strong> template bugs, customization questions, and setup help. Does not include connecting live APIs, custom development, or complete redesigns.</span></div>
+  </section>
+</main>
+</body>
+</html>
